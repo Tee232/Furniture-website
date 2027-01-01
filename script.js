@@ -21,6 +21,35 @@
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
 
+  const categoryCarousel = document.getElementById('categoryCarousel');
+  const categoryPrevious = document.getElementById('categoryPrevious');
+  const categoryNext = document.getElementById('categoryNext');
+
+  if (categoryCarousel && categoryPrevious && categoryNext) {
+    const updateCategoryControls = () => {
+      const maxScroll = categoryCarousel.scrollWidth - categoryCarousel.clientWidth;
+      categoryPrevious.disabled = categoryCarousel.scrollLeft <= 1;
+      categoryNext.disabled = categoryCarousel.scrollLeft >= maxScroll - 1;
+    };
+
+    const scrollCategories = (direction) => {
+      const firstCard = categoryCarousel.querySelector('.category-card');
+      if (!firstCard) return;
+
+      const gap = parseFloat(window.getComputedStyle(categoryCarousel).columnGap) || 0;
+      categoryCarousel.scrollBy({
+        left: direction * (firstCard.getBoundingClientRect().width + gap),
+        behavior: 'smooth',
+      });
+    };
+
+    categoryPrevious.addEventListener('click', () => scrollCategories(-1));
+    categoryNext.addEventListener('click', () => scrollCategories(1));
+    categoryCarousel.addEventListener('scroll', updateCategoryControls, { passive: true });
+    window.addEventListener('resize', updateCategoryControls);
+    requestAnimationFrame(updateCategoryControls);
+  }
+
   // Search panel toggle
   const setSearchOpen = (open) => {
     searchPanel.hidden = !open;

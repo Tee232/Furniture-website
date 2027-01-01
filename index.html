@@ -72,7 +72,7 @@
 
             <div class="dropdown-menu" id="shopDropdown" role="menu">
               <div class="dropdown-grid">
-                <a href="#living-rooms" class="dropdown-link" role="menuitem">
+                <a href="category.html?category=living-room" class="dropdown-link" role="menuitem">
                   <span class="dropdown-title">Living Rooms</span>
                   <span class="dropdown-meta">Sofas, lounge chairs &amp; coffee tables</span>
                 </a>
@@ -100,7 +100,7 @@
             </div>
           </li>
           <li>
-            <a href="#about" class="nav-link">About Us</a>
+            <a href="about.html" class="nav-link">About Us</a>
           </li>
           <li>
             <a href="#contact" class="nav-link">Contact</a>
@@ -233,7 +233,7 @@
                 </svg>
               </button>
               <ul class="mobile-sublist" id="mobileShopList" hidden>
-                <li><a href="#living-rooms">Living Rooms</a></li>
+                <li><a href="category.html?category=living-room">Living Rooms</a></li>
                 <li><a href="#bedrooms">Bedrooms</a></li>
                 <li><a href="#dining-rooms">Dining Rooms</a></li>
                 <li><a href="#kitchens">Kitchens</a></li>
@@ -241,7 +241,7 @@
                 <li><a href="#hospitality">Hotels &amp; Hospitality</a></li>
               </ul>
             </li>
-            <li><a href="#about" class="mobile-nav-link">About Us</a></li>
+            <li><a href="about.html" class="mobile-nav-link">About Us</a></li>
             <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
           </ul>
         </nav>
@@ -322,19 +322,47 @@
     <!-- Shop by Category Section -->
     <section class="categories" id="collection" aria-labelledby="categories-heading">
       <div class="container">
-        <header class="section-header">
-          <p class="section-eyebrow">EXPLORE OUR COLLECTION</p>
-          <h2 id="categories-heading" class="section-title">
-            Find the Perfect Fit for Every Space.
-          </h2>
-          <p class="section-description">
-            From comfortable living spaces to functional work environments, discover
-            furniture designed to complement every corner of your world.
-          </p>
-        </header>
+        <div class="category-heading-row">
+          <header class="section-header">
+            <p class="section-eyebrow">EXPLORE OUR COLLECTION</p>
+            <h2 id="categories-heading" class="section-title">
+              Find the Perfect Fit for Every Space.
+            </h2>
+            <p class="section-description">
+              From comfortable living spaces to functional work environments, discover
+              furniture designed to complement every corner of your world.
+            </p>
+          </header>
 
-        <div class="category-grid">
-          <a href="#living-rooms" class="category-card">
+          <div class="category-carousel-controls" role="group" aria-label="Category carousel controls">
+            <button
+              type="button"
+              class="category-carousel-button"
+              id="categoryPrevious"
+              aria-label="Show previous categories"
+              aria-controls="categoryCarousel"
+              disabled
+            >
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M11.5 4L6.5 9L11.5 14" stroke="currentColor" stroke-width="1.4" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="category-carousel-button"
+              id="categoryNext"
+              aria-label="Show more categories"
+              aria-controls="categoryCarousel"
+            >
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M6.5 4L11.5 9L6.5 14" stroke="currentColor" stroke-width="1.4" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="category-grid" id="categoryCarousel" role="region" aria-label="Furniture categories" tabindex="0">
+          <a href="category.html?category=living-room" class="category-card">
             <div class="category-media">
               <img
                 src="Images/Livingroom.jpg"
@@ -351,12 +379,6 @@
               <p class="category-description">
                 Sofas, accent chairs, coffee tables and more for comfortable living.
               </p>
-              <span class="category-link">
-                <span>Explore Collection</span>
-                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
-                </svg>
-              </span>
             </div>
           </a>
 
@@ -377,12 +399,6 @@
               <p class="category-description">
                 Beds, wardrobes, bedside tables and essentials for restful spaces.
               </p>
-              <span class="category-link">
-                <span>Explore Collection</span>
-                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
-                </svg>
-              </span>
             </div>
           </a>
 
@@ -403,12 +419,6 @@
               <p class="category-description">
                 Dining tables, dining chairs and furniture for gathering.
               </p>
-              <span class="category-link">
-                <span>Explore Collection</span>
-                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
-                </svg>
-              </span>
             </div>
           </a>
 
@@ -429,12 +439,6 @@
               <p class="category-description">
                 Functional furniture for productive and comfortable workspaces.
               </p>
-              <span class="category-link">
-                <span>Explore Collection</span>
-                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
-                </svg>
-              </span>
             </div>
           </a>
 
@@ -455,12 +459,6 @@
               <p class="category-description">
                 Kitchen cabinets, islands, stools and practical furnishing solutions.
               </p>
-              <span class="category-link">
-                <span>Explore Collection</span>
-                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
-                </svg>
-              </span>
             </div>
           </a>
 
@@ -481,12 +479,6 @@
               <p class="category-description">
                 Furniture for outdoor spaces, hotels and welcoming environments.
               </p>
-              <span class="category-link">
-                <span>Explore Collection</span>
-                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
-                </svg>
-              </span>
             </div>
           </a>
         </div>
@@ -654,7 +646,7 @@
         </div>
 
         <div class="section-cta">
-          <a href="#catalogue" class="btn btn-espresso">View All Products</a>
+          <a href="category.html?category=living-room" class="btn btn-espresso">View All Products</a>
         </div>
       </div>
     </section>
@@ -771,7 +763,7 @@
                 searching everywhere.
               </p>
             </div>
-            <a href="#about" class="btn btn-espresso about-cta">Discover Our Story</a>
+            <a href="about.html" class="btn btn-espresso about-cta">Read Our Story</a>
           </div>
           <div class="about-media">
             <img
@@ -933,7 +925,7 @@
         <nav class="footer-column" aria-label="Shop by category">
           <h2 class="footer-heading">Shop by Category</h2>
           <ul class="footer-link-list footer-category-links">
-            <li><a href="#collection">Living Room</a></li>
+            <li><a href="category.html?category=living-room">Living Room</a></li>
             <li><a href="#collection">Bedroom</a></li>
             <li><a href="#collection">Dining Room</a></li>
             <li><a href="#collection">Office</a></li>
